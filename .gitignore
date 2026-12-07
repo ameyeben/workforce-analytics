@@ -221,3 +221,22 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+
+# Environment variables
+.env
+.venv/
+
+# Downloaded datasets
+data/raw/*
+data/processed/*
+
+# Database storage and backups
+postgres_data/
+*.dump
+
+# Operating system files
+.DS_Store
+
+# Preserve empty directories
+!.gitkeep
