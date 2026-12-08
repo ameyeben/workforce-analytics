@@ -1,0 +1,33 @@
+BEGIN
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+       industry_name       | geography_name | year | employment_count 
+---------------------------+----------------+------+------------------
+ Test Educational Services | Test Michigan  | 2099 |             1000
+(1 row)
+
+INSERT 0 1
+INSERT 0 1
+ occupation_name |       industry_name       | geography_name | year | count | wage_value 
+-----------------+---------------------------+----------------+------+-------+------------
+ Test Teacher    | Test Educational Services | Test Michigan  | 2099 |   250 |   65000.00
+(1 row)
+
+NOTICE:  PASS: Duplicate record rejected
+DO
+DO
+NOTICE:  PASS: Invalid foreign key rejected
+NOTICE:  PASS: Negative employment rejected
+DO
+NOTICE:  PASS: Negative wage rejected
+DO
+DO
+NOTICE:  PASS: Invalid month rejected
+DO
+NOTICE:  PASS: Duplicate period rejected
+NOTICE:  PASS: NULL attribute rejected
+DO
+ROLLBACK
