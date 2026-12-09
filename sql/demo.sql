@@ -29,3 +29,25 @@ WHERE i.industry_code = '62'
   AND t.frequency = 'annual'
 ORDER BY estimated_workers DESC, o.occupation_code
 LIMIT 5;
+
+-- Count states with annual employment data for 2023.
+SELECT COUNT(DISTINCT g.geography_code) AS states_loaded
+FROM employment_record AS e
+JOIN geography AS g USING (geography_id)
+JOIN time_period AS t USING (period_id)
+WHERE g.geography_type = 'State'
+  AND t.year = 2023
+  AND t.frequency = 'annual';
+
+-- Ten states with the most estimated workers across the two sectors.
+SELECT g.geography_name AS state,
+       SUM(e.employment_count) AS estimated_workers
+FROM employment_record AS e
+JOIN geography AS g USING (geography_id)
+JOIN time_period AS t USING (period_id)
+WHERE g.geography_type = 'State'
+  AND t.year = 2023
+  AND t.frequency = 'annual'
+GROUP BY g.geography_name
+ORDER BY estimated_workers DESC, state
+LIMIT 10;
