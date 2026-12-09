@@ -1,0 +1,72 @@
+{
+  "measured_at": "2026-12-09 America/Detroit",
+  "postgresql_version": "17.12",
+  "query": "Top five occupations in Michigan health care, 2023",
+  "method": {
+    "runs_per_side": 5,
+    "order": "baseline, optimized, repeated",
+    "warmup_runs_per_side": 1,
+    "metric": "EXPLAIN (ANALYZE, BUFFERS) execution time",
+    "result_check": "row count and MD5 result signature"
+  },
+  "folder_dump": {
+    "source": "workforce_analytics.dump",
+    "occupation_employment_rows": 460,
+    "wage_record_rows": 460,
+    "baseline": {
+      "execution_ms_median": 0.412,
+      "execution_ms_range": [0.400, 0.431],
+      "planning_ms_median": 3.284,
+      "shared_hit_blocks_median": 19,
+      "shared_read_blocks_median": 0,
+      "scan": "sequential scans on both fact tables"
+    },
+    "optimized": {
+      "execution_ms_median": 0.420,
+      "execution_ms_range": [0.409, 0.862],
+      "planning_ms_median": 7.310,
+      "shared_hit_blocks_median": 19,
+      "shared_read_blocks_median": 0,
+      "scan": "sequential scans on both fact tables"
+    },
+    "execution_time_change_pct": 1.942,
+    "verdict": "no measurable improvement",
+    "results_match": true,
+    "result_signature": "5:175d7e27797da56df8b1ae99e621624e"
+  },
+  "full_database_copy": {
+    "source": "read-only pg_dump of the running workforce-db container",
+    "occupation_employment_rows": 53957,
+    "wage_record_rows": 53957,
+    "baseline": {
+      "execution_ms_median": 6.006,
+      "execution_ms_range": [5.724, 6.068],
+      "planning_ms_median": 5.801,
+      "shared_hit_blocks_median": 1330,
+      "shared_read_blocks_median": 0,
+      "scan": "sequential scan of occupation_employment"
+    },
+    "optimized": {
+      "execution_ms_median": 0.691,
+      "execution_ms_range": [0.558, 2.365],
+      "planning_ms_median": 10.257,
+      "shared_hit_blocks_median": 740,
+      "shared_read_blocks_median": 10,
+      "scan": "index-only scans on both fact tables"
+    },
+    "execution_time_reduction_pct": 88.495,
+    "verdict": "execution phase was faster on the full dataset",
+    "results_match": true,
+    "result_signature": "5:175d7e27797da56df8b1ae99e621624e",
+    "index_storage": {
+      "idx_oe_industry_geo_period_bytes": 2211840,
+      "idx_wr_industry_geo_period_bytes": 2662400
+    }
+  },
+  "limits": [
+    "The benchmark created and dropped indexes between measured sides.",
+    "The optimized side had higher and less stable planning time.",
+    "The host load check occurred after the benchmark. The load averages were 3.09, 2.89, and 3.04 on 8 logical cores.",
+    "The benchmark used one local PostgreSQL container and one query parameter set."
+  ]
+}

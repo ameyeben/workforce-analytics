@@ -1,0 +1,35 @@
+Captured EXPLAIN (ANALYZE, BUFFERS) plan excerpts
+PostgreSQL 17.12
+Full database copy
+One captured run per plan
+
+BASELINE PLAN
+
+Seq Scan on occupation_employment e
+  (actual time=0.003..2.609 rows=53957 loops=1)
+  Buffers: shared hit=344
+
+Index Scan using wage_record_pkey on wage_record w
+  (actual time=0.004..0.004 rows=1 loops=243)
+  Buffers: shared hit=864 read=108
+
+Planning Time: 6.133 ms
+Execution Time: 7.174 ms
+
+OPTIMIZED PLAN
+
+Index Only Scan using idx_oe_industry_geo_period on occupation_employment e
+  (actual time=0.038..0.072 rows=243 loops=1)
+  Heap Fetches: 0
+  Buffers: shared hit=1 read=5
+
+Index Only Scan using idx_wr_industry_geo_period on wage_record w
+  (actual time=0.001..0.001 rows=1 loops=243)
+  Heap Fetches: 0
+  Buffers: shared hit=725 read=5
+
+Planning Time: 6.801 ms
+Execution Time: 0.566 ms
+
+The single-run times in this file are plan evidence. Use the five-run medians
+from benchmark_results.json for the comparative-results table.
