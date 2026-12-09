@@ -1,0 +1,65 @@
+
+Incident ID: INC-001
+Date: 2026-12-08
+Service: Data USA API
+Test: Independent Dataset Query
+
+--- HTTP REQUEST ---
+
+Request URL:
+https://api.datausa.io/tesseract/data.jsonrecords?cube=acs_yg_total_population_5&drilldowns=State%2CYear&measures=Population&include=Year%3A2023&limit=100%2C0
+
+Status Code: 500 Internal Server Error
+
+--- SERVER ERROR ---
+
+Database Engine: ClickHouse
+Database Error Code: 75
+Exception: DB::ErrnoException
+Error Number: 28
+Error Description: No space left on device
+Exception Type: CANNOT_WRITE_TO_FILE_DESCRIPTOR
+API Error Type: UpstreamInternalError
+
+Affected Directory: /var/lib/clickhouse/tmp/
+Total Space: 872.07 GiB
+Available Space: 0.00 B
+Total Inodes: 116.12 million
+Available Inodes: 111.00 million
+Mount Point: /
+Filesystem: /dev/root
+ClickHouse Version: 26.2.4.23
+
+--- CLIENT TRACEBACK ---
+
+Traceback (most recent call last):
+  File "scripts/explore_api.py", line 65, in <module>
+    main()
+
+  File "scripts/explore_api.py", line 59, in main
+    data = test_api()
+
+  File "scripts/explore_api.py", line 55, in test_api
+    return api_request("data.jsonrecords", params)
+
+  File "scripts/explore_api.py", line 21, in api_request
+    response.raise_for_status()
+
+requests.exceptions.HTTPError:
+500 Server Error: Internal Server Error
+
+--- DIAGNOSTIC CONCLUSION ---
+
+Result: FAIL
+
+The remote database reports insufficient storage
+space and cannot create temporary files.
+
+--- SANITIZATION NOTICE ---
+
+This log is a sanitized extract of the original
+diagnostic output.
+
+Local account names, absolute directory paths,
+temporary file identifiers, and internal server
+traceback details have been removed.
